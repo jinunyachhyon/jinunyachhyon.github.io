@@ -33,3 +33,6 @@ next-env.d.ts
 
 # macOS Finder metadata
 .DS_Store
+
+# CV LaTeX source (private)
+cv-src/
