@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
-import { ExternalLink, FileText, Search, Filter } from "lucide-react"
+import { ExternalLink, FileText, Search, Filter, Presentation } from "lucide-react"
 import {
   getAllPublications,
   getPublicationsByYear,
@@ -397,6 +397,14 @@ function PublicationCard({ publication }: { publication: Publication }) {
             <Link href={publication.arxivUrl} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="mr-2 h-4 w-4" />
               arXiv
+            </Link>
+          </Button>
+        )}
+        {publication.posterUrl && (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={publication.posterUrl} target="_blank" rel="noopener noreferrer">
+              <Presentation className="mr-2 h-4 w-4" />
+              Poster
             </Link>
           </Button>
         )}
