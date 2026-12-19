@@ -77,20 +77,31 @@ const talks = [
     venue: "PlurVA-LLM @ AACL-IJCNLP 2026",
     kind: "Oral Presentation",
     year: 2026,
+    pubId: "2610.15732",
   },
   {
     title: "Consolidating and Developing Benchmarking Datasets for the Nepali NLU Tasks",
     venue: "AACL-IJCNLP 2025",
     kind: "Conference Presentation",
     year: 2025,
+    pubId: "cs.CL",
   },
   {
     title: "Development of Pre-Trained Transformer-based Models for the Nepali Language",
     venue: "COLING 2025",
     kind: "Oral Presentation",
     year: 2025,
+    pubId: "2025.chipsal-1.2",
   },
 ]
+
+// Talk title links to the recorded video when one exists, otherwise the poster.
+function talkLink(pubId: string) {
+  const pub = publications.find((p) => p.id === pubId)
+  if (pub?.videoUrl) return { href: pub.videoUrl, label: "Video" }
+  if (pub?.posterUrl) return { href: pub.posterUrl, label: "Poster" }
+  return null
+}
 
 const personLink =
   "font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
@@ -279,18 +290,34 @@ export default function BioPage() {
         <section className="mt-20">
           <SectionHeading>Talks &amp; Presentations</SectionHeading>
           <ol className="divide-y divide-border/70">
-            {talks.map((t) => (
-              <li key={t.title} className="grid gap-1 py-5 sm:grid-cols-[5rem_1fr] sm:gap-6">
-                <span className="text-sm tabular-nums text-muted-foreground">{t.year}</span>
-                <div>
-                  <p className="font-medium leading-snug">{t.title}</p>
-                  <p className="mt-1 text-sm">
-                    <span className="italic text-primary">{t.venue}</span>
-                    <span className="text-muted-foreground"> · {t.kind}</span>
-                  </p>
-                </div>
-              </li>
-            ))}
+            {talks.map((t) => {
+              const link = talkLink(t.pubId)
+              return (
+                <li key={t.title} className="grid gap-1 py-5 sm:grid-cols-[5rem_1fr] sm:gap-6">
+                  <span className="text-sm tabular-nums text-muted-foreground">{t.year}</span>
+                  <div>
+                    <p className="font-medium leading-snug">
+                      {link ? (
+                        <Ext
+                          href={link.href}
+                          className="group underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                        >
+                          {t.title}
+                          <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
+                        </Ext>
+                      ) : (
+                        t.title
+                      )}
+                    </p>
+                    <p className="mt-1 text-sm">
+                      <span className="italic text-primary">{t.venue}</span>
+                      <span className="text-muted-foreground"> · {t.kind}</span>
+                      {link && <span className="text-muted-foreground"> · {link.label}</span>}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
           </ol>
         </section>
 

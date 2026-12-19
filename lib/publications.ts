@@ -10,6 +10,7 @@ export interface Publication {
   codeUrl?: string
   arxivUrl?: string
   doiUrl?: string
+  videoUrl?: string
   posterUrl?: string
   publicationType: "journal" | "conference" | "preprint"
 }
@@ -28,6 +29,7 @@ export const publications: Publication[] = [
     codeUrl: "https://github.com/iriis-research/NepPlural",
     arxivUrl: "https://arxiv.org/abs/2610.15732",
     doiUrl: "https://doi.org/10.18653/2026.plurvallm-1.15",
+    videoUrl: "https://youtu.be/Nh4H5wtnNE0",
     posterUrl: "/poster/NepPlural_poster_AACL2026.pdf",
     publicationType: "conference",
   },
@@ -90,6 +92,7 @@ export const publications: Publication[] = [
     codeUrl: "https://huggingface.co/collections/IRIIS-RESEARCH/nepali-language-models-6729fc7a5cd58b3f40f47708",
     arxivUrl: "https://arxiv.org/abs/2411.15734",
     doiUrl: "https://aclanthology.org/2025.chipsal-1.2/",
+    videoUrl: "https://youtu.be/2vHSRScwScI",
     posterUrl: "/poster/Nepali_transformers_poster_CHiPSAL2025.pdf",
     publicationType: "conference",
   },

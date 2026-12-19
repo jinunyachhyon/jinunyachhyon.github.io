@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
-import { ExternalLink, FileText, Search, Filter, Presentation } from "lucide-react"
+import { ExternalLink, FileText, Search, Filter, Presentation, PlayCircle } from "lucide-react"
 import {
   getAllPublications,
   getPublicationsByYear,
@@ -384,6 +384,14 @@ function PublicationCard({ publication }: { publication: Publication }) {
             </Link>
           </Button>
         )}
+        {publication.arxivUrl && (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={publication.arxivUrl} target="_blank" rel="noopener noreferrer">
+              <ExternalLink className="mr-2 h-4 w-4" />
+              arXiv
+            </Link>
+          </Button>
+        )}
         {publication.codeUrl && (
           <Button variant="outline" size="sm" asChild>
             <Link href={publication.codeUrl} target="_blank" rel="noopener noreferrer">
@@ -392,11 +400,11 @@ function PublicationCard({ publication }: { publication: Publication }) {
             </Link>
           </Button>
         )}
-        {publication.arxivUrl && (
+        {publication.videoUrl && (
           <Button variant="outline" size="sm" asChild>
-            <Link href={publication.arxivUrl} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="mr-2 h-4 w-4" />
-              arXiv
+            <Link href={publication.videoUrl} target="_blank" rel="noopener noreferrer">
+              <PlayCircle className="mr-2 h-4 w-4" />
+              Video
             </Link>
           </Button>
         )}
